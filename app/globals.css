@@ -2099,51 +2099,100 @@ body {
 
   .presentation-video-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
     gap: clamp(1rem, 1.8vw, 1.4rem);
     min-width: 0;
   }
 
-  .presentation-video-shell {
+  .presentation-card {
+    --presentation-card-pad: clamp(0.35rem, 0.6vw, 0.55rem);
+    --presentation-card-radius: clamp(0.65rem, 0.9vw, 0.9rem);
     position: relative;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     overflow: hidden;
-    padding: clamp(0.35rem, 0.6vw, 0.55rem);
+    padding: var(--presentation-card-pad);
     border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: clamp(0.65rem, 0.9vw, 0.9rem);
+    border-radius: var(--presentation-card-radius);
     background:
       linear-gradient(180deg, rgba(7, 25, 24, 0.88), rgba(0, 0, 0, 0.98));
     box-shadow:
       0 1.6rem 4rem rgba(0, 0, 0, 0.36),
       inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transition:
-      border-color 240ms ease,
-      box-shadow 240ms ease,
-      transform 240ms ease;
   }
 
-  .presentation-video-shell:hover,
-  .presentation-video-shell:focus-within {
-    border-color: rgba(125, 205, 185, 0.42);
-    box-shadow:
-      0 1.8rem 4.8rem rgba(0, 0, 0, 0.48),
-      0 0 2rem rgba(85, 181, 166, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    transform: translateY(-0.14rem);
-  }
-
-  .presentation-video-frame {
-    position: relative;
+  .presentation-card-thumb {
     aspect-ratio: 16 / 9;
     width: 100%;
-    overflow: hidden;
-    border-radius: calc(clamp(0.65rem, 0.9vw, 0.9rem) - clamp(0.35rem, 0.6vw, 0.55rem));
-    background: #000;
+    border-radius: calc(var(--presentation-card-radius) - var(--presentation-card-pad));
+    background-color: #000;
+    background-position: center;
+    background-size: cover;
   }
 
-  .presentation-video-frame > * {
-    height: 100%;
-    width: 100%;
+  .presentation-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: clamp(0.9rem, 1.2vw, 1.1rem);
+    padding: clamp(0.85rem, 1.2vw, 1.1rem) clamp(0.5rem, 0.8vw, 0.7rem) clamp(0.55rem, 0.8vw, 0.7rem);
+  }
+
+  .presentation-card-title {
+    margin: 0 !important;
+    color: #fff;
+    font-size: clamp(1rem, 0.3vw + 0.94rem, 1.14rem);
+    font-weight: 600;
+    line-height: 1.32;
+    text-wrap: pretty;
+  }
+
+  .presentation-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: auto;
+  }
+
+  .presentation-card-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.58rem 1rem 0.58rem 0.82rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    outline: none;
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .presentation-card-button svg {
+    flex: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    color: var(--brand-accent-bright);
+    transition: color 200ms ease;
+  }
+
+  .presentation-card-button:hover,
+  .presentation-card-button:focus-visible {
+    border-color: var(--brand-accent-bright);
+    background: var(--brand-accent-bright);
+    color: #021211;
+  }
+
+  .presentation-card-button:hover svg,
+  .presentation-card-button:focus-visible svg {
+    color: #021211;
   }
 
   @media (min-width: 64rem) {

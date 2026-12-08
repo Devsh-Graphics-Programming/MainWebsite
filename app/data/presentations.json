@@ -1,0 +1,90 @@
+[
+    {
+        "title": "Graphics Programming Conference 2026",
+        "url": "https://graphicsprogrammingconference.com/",
+        "talks": [
+            {
+                "title": "Exploit numerical precision - importance sampling BxDF mixtures and cheap MIS weights with approximate PDFs",
+                "slides": "https://store.devsh.eu/presentations/gpc-2026-exploit-numerical-precision.pdf",
+                "thumbnail": "https://store.devsh.eu/presentations/gpc-2026-exploit-numerical-precision.jpg"
+            }
+        ]
+    },
+    {
+        "title": "Shading Languages Symposium 2026",
+        "url": "https://www.khronos.org/events/shading-languages-symposium-2026",
+        "talks": [
+            {
+                "title": "The Vulkan SPIR-V and its Fundamental Limits",
+                "youtube": "L-oRcQ1NU58",
+                "slides": "https://store.devsh.eu/presentations/sls-2026-vulkan-spirv-fundamental-limits.pdf"
+            },
+            {
+                "title": "Abstraction done right, first do no harm",
+                "youtube": "u-6HDxKRgiI",
+                "slides": "https://store.devsh.eu/presentations/sls-2026-abstraction-done-right.pdf"
+            }
+        ]
+    },
+    {
+        "title": "Vulkanised 2026",
+        "url": null,
+        "talks": [
+            {
+                "title": "GPU-Driven Rendering in the Quest 2 and 3",
+                "youtube": "H39hUNiweYg",
+                "slides": "https://store.devsh.eu/presentations/vulkanised-2026-gpu-driven-rendering-quest.pdf"
+            },
+            {
+                "title": "Solving All Synchronisation Problems with Timeline Semaphores",
+                "youtube": "0hvLRsPFAbQ",
+                "slides": "https://store.devsh.eu/presentations/vulkanised-2026-timeline-semaphores.pdf"
+            }
+        ]
+    },
+    {
+        "title": "Vulkanised 2024",
+        "url": null,
+        "talks": [
+            {
+                "title": "Perfect Mip-Maps with Poly-Phase Filtering Convolution on the GPU",
+                "youtube": "Ol_sHFVXvC0",
+                "slides": "https://store.devsh.eu/presentations/vulkanised-2024-perfect-mip-maps.pdf"
+            },
+            {
+                "title": "Porting n4ce's Survey Renderer from GDI to Vulkan with Nabla",
+                "youtube": "M-IMQT7yKVI",
+                "slides": "https://store.devsh.eu/presentations/vulkanised-2024-porting-n4ce-survey-renderer.pdf"
+            },
+            {
+                "title": "Beyond SPIR-V: Single Source C++ and Shader Programming",
+                "youtube": "JCJ35dlZJb4",
+                "slides": "https://store.devsh.eu/presentations/vulkanised-2024-beyond-spirv.pdf"
+            }
+        ]
+    },
+    {
+        "title": "Vulkanised 2023",
+        "url": null,
+        "talks": [
+            {
+                "title": "HLSL202x like its C++, building an `std::` like Library",
+                "youtube": "JGiKTy_Csv8",
+                "slides": "https://store.devsh.eu/presentations/vulkanised-2023-hlsl202x-std-library.pdf",
+                "thumbnail": "https://i.ytimg.com/vi/JGiKTy_Csv8/sddefault.jpg"
+            },
+            {
+                "title": "Keeping your staging buffer fixed size!",
+                "youtube": "x8v656d3pc4",
+                "slides": "https://store.devsh.eu/presentations/vulkanised-2023-fixed-size-staging-buffer.pdf",
+                "thumbnail": "https://i.ytimg.com/vi/x8v656d3pc4/sddefault.jpg"
+            },
+            {
+                "title": "Reducing Divergence with an in-Shader JIT Virtual Machine for Material Graphs",
+                "youtube": "Ru3YutCVXsM",
+                "slides": "https://store.devsh.eu/presentations/vulkanised-2023-in-shader-jit-vm.pdf",
+                "thumbnail": "https://i.ytimg.com/vi/Ru3YutCVXsM/sddefault.jpg"
+            }
+        ]
+    }
+]

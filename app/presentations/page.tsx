@@ -1,16 +1,92 @@
-import { YouTubeEmbed } from "@next/third-parties/google";
-import vulkanisedData from "@/app/data/vulkanised.json";
+import presentationsData from "@/app/data/presentations.json";
 import NablaShaderBackdrop from "../nabla/NablaShaderBackdrop";
 
-function VideoGrid({ videos }: { videos: string[] }) {
+type Talk = {
+  title: string;
+  youtube?: string;
+  slides?: string;
+  thumbnail?: string;
+};
+
+type PresentationEvent = {
+  title: string;
+  url: string | null;
+  talks: Talk[];
+};
+
+const events = presentationsData as PresentationEvent[];
+
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8.5 5.6v12.8a.8.8 0 0 0 1.22.68l10.2-6.4a.8.8 0 0 0 0-1.36l-10.2-6.4a.8.8 0 0 0-1.22.68Z" />
+    </svg>
+  );
+}
+
+function PdfIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 3v5h5" />
+      <path d="M8.5 13h7" />
+      <path d="M8.5 16.5h5" />
+    </svg>
+  );
+}
+
+function TalkCard({ talk }: { talk: Talk }) {
+  const thumbnail =
+    talk.thumbnail ??
+    (talk.youtube ? `https://i.ytimg.com/vi/${talk.youtube}/maxresdefault.jpg` : undefined);
+
+  return (
+    <article className="presentation-card">
+      <div
+        className="presentation-card-thumb"
+        style={thumbnail ? { backgroundImage: `url(${thumbnail})` } : undefined}
+        aria-hidden="true"
+      />
+
+      <div className="presentation-card-body">
+        <h3 className="presentation-card-title">{talk.title}</h3>
+
+        <div className="presentation-card-actions">
+          {talk.slides && (
+            <a
+              href={talk.slides}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="presentation-card-button"
+              aria-label={`Slides (PDF): ${talk.title}`}
+            >
+              <PdfIcon />
+              Slides
+            </a>
+          )}
+          {talk.youtube && (
+            <a
+              href={`https://www.youtube.com/watch?v=${talk.youtube}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="presentation-card-button"
+              aria-label={`Watch video on YouTube: ${talk.title}`}
+            >
+              <PlayIcon />
+              Watch Video
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function TalkGrid({ talks }: { talks: Talk[] }) {
   return (
     <div className="presentation-video-grid">
-      {videos.map((ytId) => (
-        <div key={ytId} className="presentation-video-shell group">
-          <div className="presentation-video-frame">
-            <YouTubeEmbed videoid={ytId} params="wmode=transparent" />
-          </div>
-        </div>
+      {talks.map((talk) => (
+        <TalkCard key={talk.youtube ?? talk.slides ?? talk.title} talk={talk} />
       ))}
     </div>
   );
@@ -38,7 +114,7 @@ export default function PresentationsPage() {
       </section>
 
       <div className="site-container presentations-events">
-        {vulkanisedData.map((event) => (
+        {events.map((event) => (
           <section key={event.title} className="presentation-event">
             <div className="presentation-event-heading">
               {event.url ? (
@@ -58,11 +134,11 @@ export default function PresentationsPage() {
                 </h2>
               )}
               <p className="presentation-event-count">
-                {event.videos.length} {event.videos.length === 1 ? "talk" : "talks"}
+                {event.talks.length} {event.talks.length === 1 ? "talk" : "talks"}
               </p>
             </div>
 
-            <VideoGrid videos={event.videos} />
+            <TalkGrid talks={event.talks} />
           </section>
         ))}
       </div>
